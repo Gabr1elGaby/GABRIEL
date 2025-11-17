@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniTrack - Alumni Tracker & Job Board</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            --light: #111827;
+            --dark: #f9fafb;
+            --border: #374151;
+            background: #111827;
+            color: #f9fafb;
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        body.dark-mode .navbar {
+            background: #1f2937;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary) !important;
+        }
+
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            background: white;
+        }
+
+        body.dark-mode .card {
+            background: #1f2937;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 0;
+            border-radius: 0 0 32px 32px;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: white;
+        }
+
+        body.dark-mode .stat-card {
+            background: #1f2937;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .job-card {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+
+        .badge-custom {
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 0.7rem;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+        }
+
+        body.dark-mode .modal-content {
+            background: #1f2937;
+            color: #f9fafb;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .bookmark-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .bookmark-btn.active {
+            color: var(--warning);
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 20px;
+        }
+
+        body.dark-mode .sidebar {
+            background: #1f2937;
+        }
+
+        .sidebar-item {
+            padding: 0.8rem 1rem;
+            margin: 0.3rem 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .sidebar-item:hover, .sidebar-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--border);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+        }
+
+        body.dark-mode .timeline-item::after {
+            border-color: #1f2937;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .dark-mode-toggle:hover {
+            background: var(--light);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .progress-bar {
+            transition: width 0.6s ease;
+        }
+
+        .event-card {
+            border-left: 4px solid var(--primary);
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            padding-left: 2.5rem;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .sidebar {
+                position: relative;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#"><i class="bi bi-mortarboard-fill"></i> UniTrack</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center" id="mainNav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('home')">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showLoginModal()">Login</a>
+                </li>
+                <li class="nav-item">
+                    <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+                        <i class="bi bi-moon-stars-fill" id="darkModeIcon"></i>
+                    </button>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto align-items-center hidden" id="userNav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('dashboard')">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('jobs')">Lowongan</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('network')">Network</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('events')">Events</a>
+                </li>
+                <li class="nav-item position-relative">
+                    <a class="nav-link" href="#" onclick="showNotifications()">
+                        <i class="bi bi-bell-fill"></i>
+                        <span class="notification-badge" id="notifBadge">3</span>
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff" class="rounded-circle" width="32" height="32">
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#" onclick="showPage('profile')"><i class="bi bi-person"></i> Profil</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+                        <i class="bi bi-moon-stars-fill" id="darkModeIcon2"></i>
+                    </button>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto align-items-center hidden" id="adminNav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('admin-dashboard')">Dashboard Admin</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('admin-jobs')">Kelola Loker</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('admin-reports')">Laporan</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i></a>
+                </li>
+                <li class="nav-item">
+                    <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+                        <i class="bi bi-moon-stars-fill" id="darkModeIcon3"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Content Container -->
+<div id="contentContainer"></div>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">Login ke UniTrack</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleLogin(event)">
+                    <div class="mb-3">
+                        <label class="form-label">Email / NIM</label>
+                        <input type="text" class="form-control" id="loginEmail" placeholder="Masukkan email atau NIM" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Masukkan password" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Ingat saya</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                    <div class="text-center mt-3">
+                        <small>Demo: admin@uni.ac.id / admin123 atau user@uni.ac.id / user123</small>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Job Detail Modal -->
+<div class="modal fade" id="jobDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="jobDetailTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="jobDetailBody"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script>
+// Data Storage
+let currentUser = null;
+let currentPage = 'home';
+
+const jobsData = [
+    {
+        id: 1,
+        title: 'Frontend Developer',
+        company: 'Tech Startup Indonesia',
+        location: 'Jakarta',
+        type: 'Full-time',
+        salary: 'Rp 8-12 juta',
+        posted: '2 hari lalu',
+        description: 'Kami mencari Frontend Developer yang passionate dengan React dan modern web technologies.',
+        requirements: ['React.js', 'JavaScript ES6+', 'REST API', 'Git'],
+        logo: 'https://ui-avatars.com/api/?name=TSI&background=6366f1&color=fff'
+    },
+    {
+        id: 2,
+        title: 'UI/UX Designer',
+        company: 'Creative Agency',
+        location: 'Bandung',
+        type: 'Full-time',
+        salary: 'Rp 7-10 juta',
+        posted: '3 hari lalu',
+        description: 'Bergabunglah dengan tim kreatif kami untuk menciptakan pengalaman digital yang luar biasa.',
+        requirements: ['Figma', 'Adobe XD', 'User Research', 'Prototyping'],
+        logo: 'https://ui-avatars.com/api/?name=CA&background=8b5cf6&color=fff'
+    },
+    {
+        id: 3,
+        title: 'Backend Developer',
+        company: 'FinTech Solutions',
+        location: 'Surabaya',
+        type: 'Full-time',
+        salary: 'Rp 9-15 juta',
+        posted: '5 hari lalu',
+        description: 'Kembangkan sistem backend yang scalable untuk aplikasi financial technology.',
+        requirements: ['Node.js', 'PostgreSQL', 'Redis', 'Docker'],
+        logo: 'https://ui-avatars.com/api/?name=FS&background=10b981&color=fff'
+    },
+    {
+        id: 4,
+        title: 'Data Analyst',
+        company: 'E-Commerce Giant',
+        location: 'Remote',
+        type: 'Full-time',
+        salary: 'Rp 8-13 juta',
+        posted: '1 minggu lalu',
+        description: 'Analisis data untuk mendukung keputusan bisnis strategis.',
+        requirements: ['SQL', 'Python', 'Tableau', 'Statistics'],
+        logo: 'https://ui-avatars.com/api/?name=EG&background=f59e0b&color=fff'
+    },
+    {
+        id: 5,
+        title: 'Marketing Intern',
+        company: 'Digital Marketing Co',
+        location: 'Jakarta',
+        type: 'Magang',
+        salary: 'Rp 2-3 juta',
+        posted: '3 hari lalu',
+        description: 'Kesempatan magang untuk belajar digital marketing dari praktisi berpengalaman.',
+        requirements: ['Social Media', 'Content Creation', 'Google Analytics'],
+        logo: 'https://ui-avatars.com/api/?name=DM&background=ef4444&color=fff'
+    }
+];
+
+const eventsData = [
+    { id: 1, title: 'Job Fair 2024', date: '15 Des 2024', location: 'Auditorium Kampus', type: 'Job Fair' },
+    { id: 2, title: 'Webinar: Career Planning', date: '20 Des 2024', location: 'Online - Zoom', type: 'Webinar' },
+    { id: 3, title: 'Alumni Gathering', date: '28 Des 2024', location: 'Hotel Grand', type: 'Networking' },
+];
+
+let bookmarkedJobs = [];
+let applications = [];
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    showPage('home');
+    checkDarkMode();
+});
+
+// Page Rendering
+function showPage(page) {
+    currentPage = page;
+    const container = document.getElementById('contentContainer');
+    
+    let content = '';
+    
+    switch(page) {
+        case 'home':
+            content = renderHomePage();
+            break;
+        case 'dashboard':
+            content = renderDashboard();
+            break;
+        case 'jobs':
+            content = renderJobsPage();
+            break;
+        case 'profile':
+            content = renderProfilePage();
+            break;
+        case 'network':
+            content = renderNetworkPage();
+            break;
+        case 'events':
+            content = renderEventsPage();
+            break;
+        case 'admin-dashboard':
+            content = renderAdminDashboard();
+            break;
+        case 'admin-jobs':
+            content = renderAdminJobs();
+            break;
+        case 'admin-reports':
+            content = renderAdminReports();
+            break;
+        default:
+            content = renderHomePage();
+    }
+    
+    container.innerHTML = content;
+    animatePageTransition();
+}
+
+function renderHomePage() {
+    return `
+        <div class="hero">
+            <div class="container text-center">
+                <h1 class="display-4 fw-bold mb-3">Selamat Datang di UniTrack</h1>
+                <p class="lead mb-4">Platform Tracking Alumni & Job Board untuk Mahasiswa dan Alumni</p>
+                <button class="btn btn-light btn-lg" onclick="showLoginModal()">Mulai Sekarang</button>
+            </div>
+        </div>
+        
+        <div class="container my-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card text-center p-4 fade-in">
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary mx-auto mb-3">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h3 class="fw-bold">2,500+</h3>
+                        <p class="text-muted">Alumni Terdaftar</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center p-4 fade-in" style="animation-delay: 0.1s">
+                        <div class="stat-icon bg-success bg-opacity-10 text-success mx-auto mb-3">
+                            <i class="bi bi-briefcase-fill"></i>
+                        </div>
+                        <h3 class="fw-bold">150+</h3>
+                        <p class="text-muted">Lowongan Kerja</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center p-4 fade-in" style="animation-delay: 0.2s">
+                        <div class="stat-icon bg-warning bg-opacity-10 text-warning mx-auto mb-3">
+                            <i class="bi bi-calendar-event-fill"></i>
+                        </div>
+                        <h3 class="fw-bold">20+</h3>
+                        <p class="text-muted">Event Bulan Ini</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="card p-4 fade-in">
+                        <h3 class="fw-bold mb-3">🎯 Fitur Utama</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Tracking Status Alumni</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Job Board Terintegrasi</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Networking Alumni</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Rekomendasi Karir Personal</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card p-4 fade-in" style="animation-delay: 0.1s">
+                        <h3 class="fw-bold mb-3">💼 Lowongan Terbaru</h3>
+                        ${jobsData.slice(0, 3).map(job => `
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="${job.logo}" width="40" height="40" class="rounded me-3">
+                                <div>
+                                    <div class="fw-bold">${job.title}</div>
+                                    <small class="text-muted">${job.company}</small>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderDashboard() {
+    return `
+        <div class="container my-4">
+            <div class="row">
+                <div class="col-lg-3 mb-4">
+                    <div class="sidebar">
+                        <div class="text-center mb-4">
+                            <img src="https://ui-avatars.com/api/?name=${currentUser.name}&background=6366f1&color=fff" class="profile-img mb-2">
+                            <h5 class="fw-bold mb-0">${currentUser.name}</h5>
+                            <small class="text-muted">${currentUser.role === 'alumni' ? 'Alumni' : 'Mahasiswa'}</small>
+                        </div>
+                        <div class="sidebar-item active" onclick="showDashboardSection('overview')">
+                            <i class="bi bi-grid-fill"></i> Overview
+                        </div>
+                        <div class="sidebar-item" onclick="showDashboardSection('tracer')">
+                            <i class="bi bi-clipboard-data-fill"></i> Update Tracer
+                        </div>
+                        <div class="sidebar-item" onclick="showDashboardSection('applications')">
+                            <i class="bi bi-file-earmark-text-fill"></i> Lamaran Saya
+                        </div>
+                        <div class="sidebar-item" onclick="showDashboardSection('bookmarks')">
+                            <i class="bi bi-bookmark-fill"></i> Bookmark
+                        </div>
+                        <div class="sidebar-item" onclick="showDashboardSection('recommendations')">
+                            <i class="bi bi-stars"></i> Rekomendasi
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                    <div id="dashboardContent">
+                        ${renderDashboardOverview()}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderDashboardOverview() {
+    return `
+        <h2 class="fw-bold mb-4">Dashboard Overview</h2>
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card text-center">
+                    <div class="stat-icon bg-primary bg-opacity-10 text-primary mx-auto mb-2">
+                        <i class="bi bi-briefcase-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mb-0">${applications.length}</h4>
+                    <small class="text-muted">Lamaran Terkirim</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card text-center">
+                    <div class="stat-icon bg-success bg-opacity-10 text-success mx-auto mb-2">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mb-0">${applications.filter(a => a.status === 'Diterima').length}</h4>
+                    <small class="text-muted">Diterima</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card text-center">
+                    <div class="stat-icon bg-warning bg-opacity-10 text-warning mx-auto mb-2">
+                        <i class="bi bi-clock-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mb-0">${applications.filter(a => a.status === 'Pending').length}</h4>
+                    <small class="text-muted">Diproses</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card text-center">
+                    <div class="stat-icon bg-info bg-opacity-10 text-info mx-auto mb-2">
+                        <i class="bi bi-bookmark-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mb-0">${bookmarkedJobs.length}</h4>
+                    <small class="text-muted">Bookmark</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card p-4 mb-4">
+            <h5 class="fw-bold mb-3">Profil Completion</h5>
+            <div class="progress mb-2" style="height: 25px;">
+                <div class="progress-bar bg-primary" role="progressbar" style="width: 75%">75%</div>
+            </div>
+            <small class="text-muted">Lengkapi profil Anda untuk mendapatkan rekomendasi yang lebih baik</small>
+        </div>
+        
+        <div class="card p-4 mb-4">
+            <h5 class="fw-bold mb-3">Aktivitas Terbaru</h5>
+            <div class="timeline-item">
+                <strong>Lamaran Dikirim</strong>
+                <p class="mb-0 text-muted">Frontend Developer - Tech Startup Indonesia</p>
+                <small class="text-muted">2 jam lalu</small>
+            </div>
+            <div class="timeline-item">
+                <strong>Profil Diperbarui</strong>
+                <p class="mb-0 text-muted">Menambahkan skill baru: React.js</p>
+                <small class="text-muted">1 hari lalu</small>
+            </div>
+            <div class="timeline-item">
+                <strong>Bookmark Baru</strong>
+                <p class="mb-0 text-muted">UI/UX Designer - Creative Agency</p>
+                <small class="text-muted">2 hari lalu</small>
+            </div>
+        </div>
+        
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">Rekomendasi Lowongan untuk Anda</h5>
+            <div class="row">
+                ${jobsData.slice(0, 2).map(job => `
+                    <div class="col-md-6 mb-3">
+                        <div class="card job-card" onclick="showJobDetail(${job.id})">
+                            <div class="d-flex align-items-start mb-2">
+                                <img src="${job.logo}" width="50" height="50" class="rounded me-3">
+                                <div class="flex-grow-1">
+                                    <h6 class="fw-bold mb-1">${job.title}</h6>
+                                    <p class="text-muted mb-2 small">${job.company}</p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge bg-primary bg-opacity-10 text-primary">${job.type}</span>
+                                <span class="badge bg-success bg-opacity-10 text-success">${job.salary}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+}
+
+function renderTracerForm() {
+    return `
+        <h2 class="fw-bold mb-4">Update Tracer Alumni</h2>
+        <div class="card p-4">
+            <form onsubmit="submitTracer(event)">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Status Saat Ini</label>
+                    <select class="form-select" id="tracerStatus" required>
+                        <option value="">Pilih Status</option>
+                        <option value="bekerja">Bekerja</option>
+                        <option value="wirausaha">Wirausaha</option>
+                        <option value="melanjutkan_studi">Melanjutkan Studi</option>
+                        <option value="belum_bekerja">Belum Bekerja</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3" id="companyField">
+                    <label class="form-label fw-bold">Nama Perusahaan/Instansi</label>
+                    <input type="text" class="form-control" id="tracerCompany" placeholder="Masukkan nama perusahaan">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Posisi/Jabatan</label>
+                    <input type="text" class="form-control" id="tracerPosition" placeholder="Masukkan posisi">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Gaji (Opsional)</label>
+                    <select class="form-select" id="tracerSalary">
+                        <option value="">Pilih Range Gaji</option>
+                        <option value="< 5 juta">< Rp 5 juta</option>
+                        <option value="5-10 juta">Rp 5-10 juta</option>
+                        <option value="10-15 juta">Rp 10-15 juta</option>
+                        <option value="> 15 juta">> Rp 15 juta</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Kesesuaian Pekerjaan dengan Jurusan</label>
+                    <select class="form-select" id="tracerRelevance">
+                        <option value="">Pilih Kesesuaian</option>
+                        <option value="sangat_sesuai">Sangat Sesuai</option>
+                        <option value="sesuai">Sesuai</option>
+                        <option value="cukup_sesuai">Cukup Sesuai</option>
+                        <option value="tidak_sesuai">Tidak Sesuai</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Berapa lama mendapat pekerjaan setelah lulus?</label>
+                    <select class="form-select" id="tracerTime">
+                        <option value="">Pilih Durasi</option>
+                        <option value="< 3 bulan">< 3 bulan</option>
+                        <option value="3-6 bulan">3-6 bulan</option>
+                        <option value="6-12 bulan">6-12 bulan</option>
+                        <option value="> 12 bulan">> 12 bulan</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Saran untuk Kampus</label>
+                    <textarea class="form-control" id="tracerFeedback" rows="4" placeholder="Berikan saran atau masukan untuk kampus"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Simpan Data Tracer
+                </button>
+            </form>
+        </div>
+    `;
+}
+
+function renderApplications() {
+    if (applications.length === 0) {
+        return `
+            <h2 class="fw-bold mb-4">Lamaran Saya</h2>
+            <div class="card p-5 text-center">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: #d1d5db;"></i>
+                <h5 class="mt-3 text-muted">Belum ada lamaran</h5>
+                <p class="text-muted">Mulai melamar pekerjaan untuk melihat status lamaran Anda</p>
+                <button class="btn btn-primary mt-3" onclick="showPage('jobs')">Lihat Lowongan</button>
+            </div>
+        `;
+    }
+    
+    return `
+        <h2 class="fw-bold mb-4">Lamaran Saya</h2>
+        ${applications.map(app => {
+            const job = jobsData.find(j => j.id === app.jobId);
+            const statusColor = app.status === 'Diterima' ? 'success' : 
+                               app.status === 'Ditolak' ? 'danger' : 'warning';
+            return `
+                <div class="card job-card mb-3">
+                    <div class="d-flex align-items-start">
+                        <img src="${job.logo}" width="60" height="60" class="rounded me-3">
+                        <div class="flex-grow-1">
+                            <h5 class="fw-bold mb-1">${job.title}</h5>
+                            <p class="text-muted mb-2">${job.company} • ${job.location}</p>
+                            <div class="d-flex gap-2 flex-wrap align-items-center">
+                                <span class="badge badge-custom bg-${statusColor} bg-opacity-10 text-${statusColor}">${app.status}</span>
+                                <small class="text-muted">Dilamar: ${app.date}</small>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" onclick="showJobDetail(${job.id})">Detail</button>
+                    </div>
+                </div>
+            `;
+        }).join('')}
+    `;
+}
+
+function renderBookmarks() {
+    if (bookmarkedJobs.length === 0) {
+        return `
+            <h2 class="fw-bold mb-4">Bookmark Saya</h2>
+            <div class="card p-5 text-center">
+                <i class="bi bi-bookmark" style="font-size: 4rem; color: #d1d5db;"></i>
+                <h5 class="mt-3 text-muted">Belum ada bookmark</h5>
+                <p class="text-muted">Tandai lowongan yang menarik untuk dilihat nanti</p>
+                <button class="btn btn-primary mt-3" onclick="showPage('jobs')">Lihat Lowongan</button>
+            </div>
+        `;
+    }
+    
+    return `
+        <h2 class="fw-bold mb-4">Bookmark Saya</h2>
+        <div class="row">
+            ${bookmarkedJobs.map(jobId => {
+                const job = jobsData.find(j => j.id === jobId);
+                return `
+                    <div class="col-md-6 mb-3">
+                        <div class="card job-card">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="d-flex align-items-start">
+                                    <img src="${job.logo}" width="50" height="50" class="rounded me-3">
+                                    <div>
+                                        <h6 class="fw-bold mb-1">${job.title}</h6>
+                                        <p class="text-muted mb-0 small">${job.company}</p>
+                                    </div>
+                                </div>
+                                <button class="bookmark-btn active" onclick="toggleBookmark(${job.id})">
+                                    <i class="bi bi-bookmark-fill"></i>
+                                </button>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-primary bg-opacity-10 text-primary">${job.type}</span>
+                                <span class="badge bg-success bg-opacity-10 text-success">${job.salary}</span>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="showJobDetail(${job.id})">Lihat Detail</button>
+                        </div>
+                    </div>
+                `;
+            }).join('')}
+        </div>
+    `;
+}
+
+function renderRecommendations() {
+    return `
+        <h2 class="fw-bold mb-4">Rekomendasi Karir</h2>
+        <div class="card p-4 mb-4">
+            <h5 class="fw-bold mb-3"><i class="bi bi-stars text-warning"></i> Berdasarkan Profil Anda</h5>
+            <p class="text-muted">Kami merekomendasikan lowongan yang sesuai dengan skill, pengalaman, dan minat Anda.</p>
+        </div>
+        
+        <div class="row">
+            ${jobsData.map(job => `
+                <div class="col-md-6 mb-3">
+                    <div class="card job-card" onclick="showJobDetail(${job.id})">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="d-flex align-items-start">
+                                <img src="${job.logo}" width="50" height="50" class="rounded me-3">
+                                <div>
+                                    <h6 class="fw-bold mb-1">${job.title}</h6>
+                                    <p class="text-muted mb-0 small">${job.company}</p>
+                                    <small class="text-muted">${job.location}</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-warning text-dark">95% Match</span>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <span class="badge bg-primary bg-opacity-10 text-primary">${job.type}</span>
+                            <span class="badge bg-success bg-opacity-10 text-success">${job.salary}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function renderJobsPage() {
+    return `
+        <div class="container my-4">
+            <h2 class="fw-bold mb-4">Lowongan Kerja & Magang</h2>
+            
+            <div class="row mb-4">
+                <div class="col-lg-8">
+                    <div class="search-bar">
+                        <i class="bi bi-search"></i>
+                        <input type="text" class="form-control" placeholder="Cari posisi, perusahaan..." id="jobSearch" oninput="filterJobs()">
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <select class="form-select" id="jobFilter" onchange="filterJobs()">
+                        <option value="">Semua Tipe</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Magang">Magang</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="jobsList">
+                ${renderJobsList()}
+            </div>
+        </div>
+    `;
+}
+
+function renderJobsList() {
+    return jobsData.map(job => {
+        const isBookmarked = bookmarkedJobs.includes(job.id);
+        const hasApplied = applications.some(a => a.jobId === job.id);
+        return `
+            <div class="card job-card mb-3 job-item" data-type="${job.type}">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="d-flex align-items-start flex-grow-1" onclick="showJobDetail(${job.id})" style="cursor: pointer;">
+                        <img src="${job.logo}" width="60" height="60" class="rounded me-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">${job.title}</h5>
+                            <p class="text-muted mb-2">${job.company}</p>
+                            <div class="d-flex gap-2 flex-wrap mb-2">
+                                <span class="badge bg-primary bg-opacity-10 text-primary"><i class="bi bi-briefcase"></i> ${job.type}</span>
+                                <span class="badge bg-success bg-opacity-10 text-success"><i class="bi bi-cash"></i> ${job.salary}</span>
+                                <span class="badge bg-info bg-opacity-10 text-info"><i class="bi bi-geo-alt"></i> ${job.location}</span>
+                            </div>
+                            <small class="text-muted"><i class="bi bi-clock"></i> ${job.posted}</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="bookmark-btn ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark(${job.id}); event.stopPropagation();">
+                            <i class="bi bi-bookmark${isBookmarked ? '-fill' : ''}"></i>
+                        </button>
+                        ${hasApplied ? 
+                            '<span class="badge bg-success"><i class="bi bi-check-circle"></i> Sudah Melamar</span>' :
+                            `<button class="btn btn-primary btn-sm" onclick="applyJob(${job.id}); event.stopPropagation();">Lamar</button>`
+                        }
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function renderProfilePage() {
+    return `
+        <div class="container my-4">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="card p-4 text-center">
+                        <img src="https://ui-avatars.com/api/?name=${currentUser.name}&background=6366f1&color=fff&size=150" class="rounded-circle mx-auto mb-3" width="150" height="150">
+                        <h4 class="fw-bold">${currentUser.name}</h4>
+                        <p class="text-muted">${currentUser.email}</p>
+                        <span class="badge bg-primary mb-3">${currentUser.role === 'alumni' ? 'Alumni' : 'Mahasiswa'}</span>
+                        <button class="btn btn-outline-primary">Edit Foto</button>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card p-4 mb-4">
+                        <h5 class="fw-bold mb-4">Informasi Pribadi</h5>
+                        <form onsubmit="updateProfile(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Nama Lengkap</label>
+                                    <input type="text" class="form-control" value="${currentUser.name}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Email</label>
+                                    <input type="email" class="form-control" value="${currentUser.email}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">No. Telepon</label>
+                                    <input type="tel" class="form-control" placeholder="08xx-xxxx-xxxx">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Jurusan</label>
+                                    <input type="text" class="form-control" placeholder="Teknik Informatika">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Tahun Lulus</label>
+                                    <input type="number" class="form-control" placeholder="2023">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">LinkedIn</label>
+                                    <input type="url" class="form-control" placeholder="linkedin.com/in/username">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-3">Simpan Perubahan</button>
+                        </form>
+                    </div>
+                    
+                    <div class="card p-4">
+                        <h5 class="fw-bold mb-3">Skills</h5>
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <span class="badge badge-custom bg-primary">JavaScript</span>
+                            <span class="badge badge-custom bg-primary">React</span>
+                            <span class="badge badge-custom bg-primary">Node.js</span>
+                            <span class="badge badge-custom bg-primary">Python</span>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm">+ Tambah Skill</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderNetworkPage() {
+    return `
+        <div class="container my-4">
+            <h2 class="fw-bold mb-4">Networking Alumni</h2>
+            
+            <div class="row mb-4">
+                <div class="col-lg-8">
+                    <div class="search-bar">
+                        <i class="bi bi-search"></i>
+                        <input type="text" class="form-control" placeholder="Cari alumni berdasarkan nama, jurusan, perusahaan...">
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <select class="form-select">
+                        <option value="">Semua Jurusan</option>
+                        <option value="ti">Teknik Informatika</option>
+                        <option value="si">Sistem Informasi</option>
+                        <option value="te">Teknik Elektro</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="row">
+                ${[
+                    { name: 'Budi Santoso', job: 'Software Engineer at Google', year: '2020', img: 'BS' },
+                    { name: 'Ani Wijaya', job: 'Product Manager at Tokopedia', year: '2019', img: 'AW' },
+                    { name: 'Rizki Ahmad', job: 'Data Scientist at Gojek', year: '2021', img: 'RA' },
+                    { name: 'Siti Nurhaliza', job: 'UI/UX Designer at Shopee', year: '2020', img: 'SN' },
+                    { name: 'Doni Pratama', job: 'Full Stack Developer at Bukalapak', year: '2018', img: 'DP' },
+                    { name: 'Maya Sari', job: 'Marketing Manager at Traveloka', year: '2019', img: 'MS' }
+                ].map(alumni => `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card p-4 text-center">
+                            <img src="https://ui-avatars.com/api/?name=${alumni.img}&background=6366f1&color=fff&size=100" class="rounded-circle mx-auto mb-3" width="100" height="100">
+                            <h6 class="fw-bold mb-1">${alumni.name}</h6>
+                            <p class="text-muted small mb-2">${alumni.job}</p>
+                            <small class="text-muted d-block mb-3">Lulus ${alumni.year}</small>
+                            <button class="btn btn-primary btn-sm w-100">
+                                <i class="bi bi-person-plus"></i> Connect
+                            </button>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+}
+
+function renderEventsPage() {
+    return `
+        <div class="container my-4">
+            <h2 class="fw-bold mb-4">Event Kampus</h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="btn-group mb-3" role="group">
+                        <button class="btn btn-outline-primary active">Semua Event</button>
+                        <button class="btn btn-outline-primary">Job Fair</button>
+                        <button class="btn btn-outline-primary">Webinar</button>
+                        <button class="btn btn-outline-primary">Networking</button>
+                    </div>
+                </div>
+            </div>
+            
+            ${eventsData.map(event => `
+                <div class="card event-card p-4 mb-3">
+                    <div class="row">
+                        <div class="col-md-2 text-center">
+                            <div class="bg-primary bg-opacity-10 rounded p-3">
+                                <h3 class="fw-bold text-primary mb-0">15</h3>
+                                <small class="text-muted">DES 2024</small>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h5 class="fw-bold mb-2">${event.title}</h5>
+                            <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> ${event.location}</p>
+                            <span class="badge bg-primary">${event.type}</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <button class="btn btn-primary">Daftar</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function renderAdminDashboard() {
+    return `
+        <div class="container my-4">
+            <h2 class="fw-bold mb-4">Dashboard Admin</h2>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary mb-3">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h3 class="fw-bold">2,547</h3>
+                        <p class="text-muted mb-0">Total Alumni</p>
+                        <small class="text-success"><i class="bi bi-arrow-up"></i> +12% dari bulan lalu</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-success bg-opacity-10 text-success mb-3">
+                            <i class="bi bi-briefcase-fill"></i>
+                        </div>
+                        <h3 class="fw-bold">1,852</h3>
+                        <p class="text-muted mb-0">Sudah Bekerja</p>
+                        <small class="text-success"><i class="bi bi-arrow-up"></i> 72.7%</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-warning bg-opacity-10 text-warning mb-3">
+                            <i class="bi bi-book-fill"></i>
+                        </div>
+                        <h3 class="fw-bold">345</h3>
+                        <p class="text-muted mb-0">Melanjutkan Studi</p>
+                        <small class="text-info">13.5%</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-info bg-opacity-10 text-info mb-3">
+                            <i class="bi bi-clipboard-data"></i>
+                        </div>
+                        <h3 class="fw-bold">89%</h3>
+                        <p class="text-muted mb-0">Response Rate</p>
+                        <small class="text-success"><i class="bi bi-arrow-up"></i> +5%</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div class="card p-4">
+                        <h5 class="fw-bold mb-4">Statistik Alumni per Tahun</h5>
+                        <canvas id="alumniChart" height="100"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card p-4">
+                        <h5 class="fw-bold mb-4">Status Kerja Alumni</h5>
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card p-4">
+                <h5 class="fw-bold mb-4">Alumni Terbaru</h5>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Jurusan</th>
+                                <th>Tahun Lulus</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${['Budi Santoso', 'Ani Wijaya', 'Rizki Ahmad'].map(name => `
+                                <tr>
+                                    <td><div class="d-flex align-items-center">
+                                        <img src="https://ui-avatars.com/api/?name=${name}&background=6366f1&color=fff" class="rounded-circle me-2" width="32" height="32">
+                                        ${name}
+                                    </div></td>
+                                    <td>Teknik Informatika</td>
+                                    <td>2023</td>
+                                    <td><span class="badge bg-success">Bekerja</span></td>
+                                    <td><button class="btn btn-sm btn-outline-primary">Detail</button></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderAdminJobs() {
+    return `
+        <div class="container my-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Kelola Lowongan Kerja</h2>
+                <button class="btn btn-primary" onclick="showAddJobModal()">
+                    <i class="bi bi-plus-lg"></i> Tambah Lowongan
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Posisi</th>
+                                <th>Perusahaan</th>
+                                <th>Lokasi</th>
+                                <th>Tipe</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${jobsData.map(job => `
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="${job.logo}" class="rounded me-2" width="40" height="40">
+                                            <strong>${job.title}</strong>
+                                        </div>
+                                    </td>
+                                    <td>${job.company}</td>
+                                    <td>${job.location}</td>
+                                    <td><span class="badge bg-primary">${job.type}</span></td>
+                                    <td><span class="badge bg-success">Aktif</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderAdminReports() {
+    return `
+        <div class="container my-4">
+            <h2 class="fw-bold mb-4">Laporan & Ekspor Data</h2>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <h5 class="fw-bold mb-3">Laporan Tracer Alumni</h5>
+                        <p class="text-muted">Ekspor data tracer study alumni dalam format PDF atau Excel</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-danger btn-sm" onclick="exportReport('pdf', 'tracer')">
+                                <i class="bi bi-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-success btn-sm" onclick="exportReport('excel', 'tracer')">
+                                <i class="bi bi-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <h5 class="fw-bold mb-3">Laporan Alumni</h5>
+                        <p class="text-muted">Ekspor data lengkap alumni berdasarkan tahun lulus</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-danger btn-sm" onclick="exportReport('pdf', 'alumni')">
+                                <i class="bi bi-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-success btn-sm" onclick="exportReport('excel', 'alumni')">
+                                <i class="bi bi-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <h5 class="fw-bold mb-3">Laporan Lowongan</h5>
+                        <p class="text-muted">Ekspor statistik lowongan kerja dan aplikasi</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-danger btn-sm" onclick="exportReport('pdf', 'jobs')">
+                                <i class="bi bi-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-success btn-sm" onclick="exportReport('excel', 'jobs')">
+                                <i class="bi bi-file-excel"></i> Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card p-4 mb-4">
+                <h5 class="fw-bold mb-4">Filter Laporan</h5>
+                <form class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Tahun Lulus</label>
+                        <select class="form-select">
+                            <option>Semua Tahun</option>
+                            <option>2023</option>
+                            <option>2022</option>
+                            <option>2021</option>
+                            <option>2020</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Jurusan</label>
+                        <select class="form-select">
+                            <option>Semua Jurusan</option>
+                            <option>Teknik Informatika</option>
+                            <option>Sistem Informasi</option>
+                            <option>Teknik Elektro</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select">
+                            <option>Semua Status</option>
+                            <option>Bekerja</option>
+                            <option>Wirausaha</option>
+                            <option>Melanjutkan Studi</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="button" class="btn btn-primary w-100">Terapkan Filter</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="card p-4">
+                <h5 class="fw-bold mb-4">Preview Data Tracer</h5>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Tahun Lulus</th>
+                                <th>Status</th>
+                                <th>Perusahaan</th>
+                                <th>Gaji</th>
+                                <th>Kesesuaian</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${[
+                                { name: 'Budi Santoso', year: 2023, status: 'Bekerja', company: 'Google', salary: '10-15 juta', match: 'Sangat Sesuai' },
+                                { name: 'Ani Wijaya', year: 2023, status: 'Bekerja', company: 'Tokopedia', salary: '8-10 juta', match: 'Sesuai' },
+                                { name: 'Rizki Ahmad', year: 2022, status: 'Wirausaha', company: 'Startup Sendiri', salary: '> 15 juta', match: 'Sesuai' }
+                            ].map(data => `
+                                <tr>
+                                    <td>${data.name}</td>
+                                    <td>${data.year}</td>
+                                    <td><span class="badge bg-success">${data.status}</span></td>
+                                    <td>${data.company}</td>
+                                    <td>Rp ${data.salary}</td>
+                                    <td><span class="badge bg-primary">${data.match}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Event Handlers
+function showLoginModal() {
+    const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+    loginModal.show();
+}
+
+function handleLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    // Demo login
+    if (email === 'admin@uni.ac.id' && password === 'admin123') {
+        currentUser = { name: 'Admin', email: email, role: 'admin' };
+        document.getElementById('mainNav').classList.add('hidden');
+        document.getElementById('adminNav').classList.remove('hidden');
+        showPage('admin-dashboard');
+    } else if (email === 'user@uni.ac.id' && password === 'user123') {
+        currentUser = { name: 'John Doe', email: email, role: 'alumni' };
+        document.getElementById('mainNav').classList.add('hidden');
+        document.getElementById('userNav').classList.remove('hidden');
+        showPage('dashboard');
+    } else {
+        alert('Email atau password salah! Gunakan:\nadmin@uni.ac.id / admin123\natau\nuser@uni.ac.id / user123');
+        return;
+    }
+    
+    const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+    loginModal.hide();
+    
+    showNotification('Login berhasil! Selamat datang ' + currentUser.name);
+}
+
+function logout() {
+    currentUser = null;
+    document.getElementById('userNav').classList.add('hidden');
+    document.getElementById('adminNav').classList.add('hidden');
+    document.getElementById('mainNav').classList.remove('hidden');
+    showPage('home');
+    showNotification('Logout berhasil!');
+}
+
+function showDashboardSection(section) {
+    const content = document.getElementById('dashboardContent');
+    
+    // Update active state
+    document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    event.target.closest('.sidebar-item').classList.add('active');
+    
+    switch(section) {
+        case 'overview':
+            content.innerHTML = renderDashboardOverview();
+            break;
+        case 'tracer':
+            content.innerHTML = renderTracerForm();
+            break;
+        case 'applications':
+            content.innerHTML = renderApplications();
+            break;
+        case 'bookmarks':
+            content.innerHTML = renderBookmarks();
+            break;
+        case 'recommendations':
+            content.innerHTML = renderRecommendations();
+            break;
+    }
+    
+    animatePageTransition();
+}
+
+function showJobDetail(jobId) {
+    const job = jobsData.find(j => j.id === jobId);
+    const isBookmarked = bookmarkedJobs.includes(jobId);
+    const hasApplied = applications.some(a => a.jobId === jobId);
+    
+    document.getElementById('jobDetailTitle').textContent = job.title;
+    document.getElementById('jobDetailBody').innerHTML = `
+        <div class="d-flex align-items-start mb-4">
+            <img src="${job.logo}" width="80" height="80" class="rounded me-3">
+            <div class="flex-grow-1">
+                <h5 class="fw-bold">${job.company}</h5>
+                <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> ${job.location}</p>
+                <div class="d-flex gap-2 flex-wrap">
+                    <span class="badge bg-primary">${job.type}</span>
+                    <span class="badge bg-success">${job.salary}</span>
+                </div>
+            </div>
+        </div>
+        
+        <h6 class="fw-bold mb-2">Deskripsi</h6>
+        <p class="mb-4">${job.description}</p>
+        
+        <h6 class="fw-bold mb-2">Requirements</h6>
+        <ul class="mb-4">
+            ${job.requirements.map(req => `<li>${req}</li>`).join('')}
+        </ul>
+        
+        <div class="d-flex gap-2">
+            ${hasApplied ? 
+                '<button class="btn btn-success" disabled><i class="bi bi-check-circle"></i> Sudah Melamar</button>' :
+                `<button class="btn btn-primary" onclick="applyJob(${jobId})"><i class="bi bi-send"></i> Lamar Sekarang</button>`
+            }
+            <button class="btn btn-outline-warning" onclick="toggleBookmark(${jobId})">
+                <i class="bi bi-bookmark${isBookmarked ? '-fill' : ''}"></i> ${isBookmarked ? 'Hapus Bookmark' : 'Bookmark'}
+            </button>
+        </div>
+    `;
+    
+    const modal = new bootstrap.Modal(document.getElementById('jobDetailModal'));
+    modal.show();
+}
+
+function toggleBookmark(jobId) {
+    if (!currentUser) {
+        showLoginModal();
+        return;
+    }
+    
+    const index = bookmarkedJobs.indexOf(jobId);
+    if (index > -1) {
+        bookmarkedJobs.splice(index, 1);
+        showNotification('Bookmark dihapus');
+    } else {
+        bookmarkedJobs.push(jobId);
+        showNotification('Ditambahkan ke bookmark');
+    }
+    
+    // Refresh current page
+    if (currentPage === 'jobs') {
+        document.getElementById('jobsList').innerHTML = renderJobsList();
+    } else if (currentPage === 'dashboard') {
+        showDashboardSection('bookmarks');
+    }
+}
+
+function applyJob(jobId) {
+    if (!currentUser) {
+        showLoginModal();
+        return;
+    }
+    
+    const hasApplied = applications.some(a => a.jobId === jobId);
+    if (hasApplied) {
+        showNotification('Anda sudah melamar pekerjaan ini', 'warning');
+        return;
+    }
+    
+    applications.push({
+        jobId: jobId,
+        date: new Date().toLocaleDateString('id-ID'),
+        status: 'Pending'
+    });
+    
+    showNotification('Lamaran berhasil dikirim!', 'success');
+    
+    // Close modal if open
+    const modal = bootstrap.Modal.getInstance(document.getElementById('jobDetailModal'));
+    if (modal) modal.hide();
+    
+    // Refresh page
+    if (currentPage === 'jobs') {
+        document.getElementById('jobsList').innerHTML = renderJobsList();
+    }
+}
+
+function submitTracer(event) {
+    event.preventDefault();
+    showNotification('Data tracer berhasil disimpan!', 'success');
+    setTimeout(() => showDashboardSection('overview'), 1000);
+}
+
+function updateProfile(event) {
+    event.preventDefault();
+    showNotification('Profil berhasil diperbarui!', 'success');
+}
+
+function filterJobs() {
+    const searchTerm = document.getElementById('jobSearch').value.toLowerCase();
+    const filterType = document.getElementById('jobFilter').value;
+    
+    const jobItems = document.querySelectorAll('.job-item');
+    jobItems.forEach(item => {
+        const type = item.getAttribute('data-type');
+        const text = item.textContent.toLowerCase();
+        
+        const matchesSearch = text.includes(searchTerm);
+        const matchesType = !filterType || type === filterType;
+        
+        if (matchesSearch && matchesType) {
+            item.style.display = '';
+            anime({
+                targets: item,
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+function exportReport(format, type) {
+    showNotification(`Mengekspor laporan ${type} dalam format ${format.toUpperCase()}...`, 'info');
+    
+    // Simulate export
+    setTimeout(() => {
+        showNotification(`Laporan berhasil diekspor! File akan segera diunduh.`, 'success');
+    }, 1500);
+}
+
+function showNotifications() {
+    alert('Notifikasi:\n\n1. Lamaran Anda diterima di Tech Startup Indonesia\n2. Event baru: Job Fair 2024\n3. Ada 5 lowongan baru yang sesuai dengan profil Anda');
+    document.getElementById('notifBadge').textContent = '0';
+}
+
+function showNotification(message, type = 'success') {
+    // Create toast notification
+    const toastHtml = `
+        <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11000">
+            <div class="toast show" role="alert">
+                <div class="toast-header bg-${type} text-white">
+                    <i class="bi bi-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
+                    <strong class="me-auto">Notifikasi</strong>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">
+                    ${message}
+                </div>
+            </div>
+        </div>
+    `;
+    
+    const toastContainer = document.createElement('div');
+    toastContainer.innerHTML = toastHtml;
+    document.body.appendChild(toastContainer);
+    
+    setTimeout(() => {
+        toastContainer.remove();
+    }, 3000);
+}
+
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    
+    const icons = ['darkModeIcon', 'darkModeIcon2', 'darkModeIcon3'];
+    icons.forEach(id => {
+        const icon = document.getElementById(id);
+        if (icon) {
+            icon.className = isDark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+        }
+    });
+    
+    localStorage.setItem('darkMode', isDark);
+}
+
+function checkDarkMode() {
+    const isDark = localStorage.getItem('darkMode') === 'true';
+    if (isDark) {
+        document.body.classList.add('dark-mode');
+        const icons = ['darkModeIcon', 'darkModeIcon2', 'darkModeIcon3'];
+        icons.forEach(id => {
+            const icon = document.getElementById(id);
+            if (icon) {
+                icon.className = 'bi bi-sun-fill';
+            }
+        });
+    }
+}
+
+function animatePageTransition() {
+    anime({
+        targets: '#contentContainer > *',
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 600,
+        easing: 'easeOutQuad',
+        delay: anime.stagger(100)
+    });
+}
+
+function showAddJobModal() {
+    alert('Fitur tambah lowongan akan membuka form untuk input data lowongan baru');
+}
+</script>
+</body>
+</html>
